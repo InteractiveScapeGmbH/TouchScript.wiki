@@ -1,12 +1,13 @@
-TouchScript supports devices which send touch data using [TUIO](http://www.tuio.org/) protocol.
+TouchScript supports devices which send touch data using [TUIO 1.1](http://tuio.org/?specification) and [TUIO 2.0](http://www.tuio.org/?tuio20) protocol.
 
 To enable TUIO support you need to do the following:
 
-1. Make sure that you have either downloaded or built TUIO dlls (if you got TouchScript package from Asset Store or Github [releases](https://github.com/TouchScript/TouchScript/releases), these dlls are already included),
-1. Add [TOUCHSCRIPT_TUIO define](Defines) to your Player Settings using TouchScript Settings window (Window > TouchScript > Settings).
+1. Depending on your TUIO source or sender, add a TUIO input component to a gameobject in your scene.
+[[/images/tuio_add_components.png]]
 
-![](https://raw.github.com/wiki/TouchScript/TouchScript/images/tuio_add_components.png)
+2. Configure the connection protocol (UDP or Websocket), port and IP-Address as needed.
+[[/images/tuio_config.png]]
 
-To receive TUIO data add [TUIOInput](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_InputSources_TuioInput.htm) to your scene. Be advised that TUIOInput doesn't work on platforms which don't support Sockets (WebGL).
+Be advised that TUIOInput doesn't work on platforms which don't support Sockets (WebGL).
 
-If you want to debug TUIO issues you can record OSC data from your device using [oscreplayer](https://github.com/markcerqueira/oscreplayer) and replay it in Unity editor.
+Right now TouchScript supports Cursors/Objects (Tuio 1.1) and Pointers/Tokens (Tuio 2.0)
